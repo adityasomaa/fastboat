@@ -11,6 +11,7 @@ import {
   waGeneralTo,
 } from "../site";
 import { FaqSection, SectionLabel, WaButton } from "../ui";
+import { CopyEmail } from "./CopyEmail";
 
 export const metadata: Metadata = {
   title: "Contact My Day Gili — WhatsApp Booking & Questions",
@@ -114,6 +115,9 @@ export default function ContactPage() {
               >
                 {CONTACT_EMAIL}
               </a>
+              <div>
+                <CopyEmail email={CONTACT_EMAIL} />
+              </div>
               <p className="mt-3 text-xs text-[var(--fg-mute)]">
                 For enquiries you'd rather put in writing
               </p>

@@ -77,7 +77,7 @@ export function HomeFaqSection({ faqs }: { faqs: Faq[] }) {
           <div className="mt-6 rounded-2xl bg-[#0a4290] p-6 text-white">
             <h3 className="text-lg font-bold">Talk to us Directly</h3>
             <p className="mt-1.5 text-sm text-white/80">
-              Get a quick reply on WhatsApp — usually within minutes.
+              Get a reply on WhatsApp.
             </p>
             <a
               href={WA_GENERAL}
