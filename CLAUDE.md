@@ -12,10 +12,12 @@ push, then verify on the deployed URL before calling anything done.
   records, `A @ -> 216.198.79.1` and `CNAME www -> <project>.vercel-dns-017.com`
   (both values are per-project and shown in Vercel's Domains settings; the
   76.76.21.21 you find in old tutorials is legacy). Mail runs through Forward
-  Email (MX `mx1/mx2.forwardemail.net`, TXT `forward-email=…`): every
-  `*@mydaygili.com` address, info@ included, forwards to Aditya's own gmail.
-  The Hostinger login in the Claude Chrome profile is a *different* Hostinger
-  account, so this zone can't be edited from there.
+  Email (MX `mx1/mx2.forwardemail.net`), one TXT on `@`:
+  `forward-email=info:mydaygili@gmail.com,somanathasastra10@gmail.com`.
+  info@ — the address on the site and in every booking form — goes only to the
+  client's mydaygili@gmail.com; any other `@mydaygili.com` address falls to the
+  catch-all, Aditya's gmail. mydaygili.com sits in its own Hostinger account,
+  not the one usually signed in, so Aditya has to sign that one in first.
 - Deploys automatically from `main`. Vercel occasionally does not pick up a
   push — if the live page still serves the old build after ~5 minutes, an
   empty commit re-triggers it.
