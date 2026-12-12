@@ -264,7 +264,7 @@ export const FAQ_FASTBOAT: Faq[] = [
 export const FAQ_DAYTRIPS: Faq[] = [
   {
     q: "How long is the Gili day trip?",
-    a: "The Gili Day Trip runs from about 9:00 AM to 6:30 PM, including hotel pickup and return.",
+    a: "The Gili Day Trip runs from about 9:00 AM to 5:30 PM, including hotel pickup and return.",
   },
   {
     q: "Is snorkeling gear included?",
@@ -317,7 +317,7 @@ export const GILI_ITINERARY = [
   },
   { time: "14:00–16:00", activity: "Back at Gili Trawangan — free time to relax or cycle the beach" },
   { time: "16:00", activity: "Depart Gili Trawangan → Padang Bai" },
-  { time: "18:30", activity: "Arrive Padang Bai, transfer back to your villa" },
+  { time: "17:30", activity: "Arrive Padang Bai, transfer back to your villa" },
 ];
 
 export const GILI_INCLUDES = [
@@ -361,7 +361,7 @@ export const REVIEWS: Review[] = [
 ];
 
 export const GILI_EXTRA_COSTS = [
-  "Harbour tax to enter Gili Islands — IDR 50,000/person, paid at harbour",
+  "Harbour tax to enter Gili Islands — IDR 20,000–30,000/person, paid at harbour",
   "Food & drinks, if purchased",
   "Bicycle rental — IDR 50,000/bike",
 ];
