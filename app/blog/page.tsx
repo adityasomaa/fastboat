@@ -19,6 +19,7 @@ const CATEGORY_STYLE: Record<string, string> = {
   "Nusa Penida":  "bg-violet-50 text-violet-700 ring-violet-200",
   "Bali Tour":    "bg-amber-50 text-amber-800 ring-amber-200",
   "Travel Tips":  "bg-rose-50 text-rose-700 ring-rose-200",
+  "Day Trips":    "bg-cyan-50 text-cyan-800 ring-cyan-200",
 };
 
 export default function BlogPage() {

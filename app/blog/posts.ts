@@ -13,6 +13,7 @@
 //   • a block whose lines all start with "- "   → bullet list
 //   • a block whose lines all start with "1. "  → numbered list
 //   • anything else                              → paragraph
+// Inside any block, [label](/path) or [label](https://...) renders as a link.
 // ============================================================
 
 export type BlogCategory =
@@ -20,7 +21,8 @@ export type BlogCategory =
   | "Gili Islands"
   | "Nusa Penida"
   | "Bali Tour"
-  | "Travel Tips";
+  | "Travel Tips"
+  | "Day Trips";
 
 export type BlogTable = {
   headers: string[];
@@ -66,6 +68,7 @@ export const CATEGORY_HERO: Record<BlogCategory, { src: string; alt: string }> =
   "Nusa Penida":  { src: "/mydaygili/penida-cliffs.jpg",     alt: "Kelingking Beach cliffs and turquoise water, Nusa Penida" },
   "Bali Tour":    { src: "/mydaygili/bali-gates.jpg",   alt: "The Gates of Heaven at Pura Lempuyang framing Mount Agung" },
   "Travel Tips":  { src: "/mydaygili/harbour-boats.jpg",    alt: "Traditional outrigger boats moored at an Indonesian harbour" },
+  "Day Trips":    { src: "/mydaygili/snorkel-turtle-reef.jpg", alt: "Snorkeller swimming above a green sea turtle on the reef" },
 };
 
 export const BLOG_POSTS: BlogPost[] = [
@@ -1707,6 +1710,537 @@ Private car with driver: A comfortable, flexible option if you're combining the 
     closing:
       "My Day Gili can help plan a family-friendly Gili Islands trip, including fast boat tickets and day trip options. Message our team on WhatsApp to get started.",
     related: { label: "See Gili day trips", href: "/day-trips#gili" },
+  },
+
+  // ================================================ Day Trips batch (Dec 2026)
+  // Six posts from the client's "6 Blog Posts – MyDayGili Day Trips" PDF.
+  // Written without FAQ blocks, so `faqs` is empty and the template skips it.
+
+  // ---------------------------------------------------------- 22
+  {
+    slug: "gili-day-trip-from-bali-itinerary",
+    title: "Gili Day Trip from Bali: Itinerary, What's Included & How to Book (2026)",
+    category: "Gili Islands",
+    metaTitle: "Gili Day Trip from Bali 2026: Itinerary, Price & What's Included",
+    excerpt:
+      "See all three Gili islands in one day from Bali. Swim with sea turtles at spots our crew knows by heart. Hotel pickup, fast boat and a photographer included. Full itinerary and booking tips.",
+    keyword: "gili day trip from bali",
+    heroImage: "/mydaygili/snorkel-turtle-reef.jpg",
+    heroAlt: "Snorkeller swimming above a green sea turtle on the reef",
+    publishedAt: "2026-12-12",
+    readMin: 6,
+    author: AUTHOR,
+    lead: "Short on time in Bali but dreaming of turquoise water and sea turtles? A Gili day trip lets you see Gili Trawangan, Gili Air and Gili Meno in a single day, then sleep back in your Bali villa that night. No packing, no extra hotel, no stress. Here is exactly how the day works, what is included, and how to book.",
+    sections: [
+      {
+        heading: "Why do the Gilis as a day trip?",
+        body: `- You keep your Bali hotel. No checking out, no carrying luggage across the sea.
+- You see all three islands. Most visitors who stay overnight only see one.
+- Everything is arranged. Pickup, boat, snorkel stops and transfers are handled for you.
+- It fits a short holiday. Perfect if you have 5–7 days in Bali and want one unforgettable ocean day.
+
+Still deciding? Read our comparison: [Gili Islands Day Trip vs Overnight Stay](/blog/gili-islands-day-trip-vs-overnight-stay).`,
+      },
+      {
+        heading: "The itinerary, hour by hour",
+        body: "",
+        table: {
+          headers: ["Time", "What happens"],
+          rows: [
+            ["Early morning", "Hotel pickup and drive to Padang Bai harbour"],
+            ["09:00", "Fast boat departs Padang Bai for Gili Trawangan"],
+            ["10:30", "Arrive and start snorkeling"],
+            ["10:30–14:00", "Snorkel around Gili Trawangan, Gili Air and Gili Meno: coral reef, a turtle spot and the famous underwater statues. Lunch on Gili Meno or Gili Air"],
+            ["14:00–16:00", "Free time on Gili Trawangan: beach, café or a bike ride"],
+            ["16:00", "Fast boat back to Padang Bai"],
+            ["18:30", "Arrive in Padang Bai and transfer back to your hotel"],
+          ],
+        },
+      },
+      {
+        heading: "The highlights",
+        body: `Swimming with sea turtles. The Gilis are one of the best places in Indonesia to swim with green and hawksbill turtles in the wild, often in shallow water. Our crew knows exactly where the turtles like to feed and rest, so meeting them is the highlight of almost every trip. Most of our guests head home with turtle photos and a big smile.
+
+Float quietly above them as they graze on seagrass or glide past the reef, while our photographer captures the moment for you. Please keep a respectful distance and never touch or chase the turtles.
+
+The Gili Meno underwater statues. A ring of life-size human sculptures on the seabed, now covered in coral and fish. It is one of the most photographed snorkel spots in Asia. See more in our guide to [snorkeling around Gili Meno](/blog/best-snorkeling-spots-gili-meno).
+
+Free time on Gili Trawangan. No cars, no motorbikes. Rent a bicycle, grab a fresh coconut, or just lie on the white sand.`,
+      },
+      {
+        heading: "What's included",
+        body: `- Hotel pickup and drop-off
+- Return fast boat ticket from Padang Bai
+- Snorkeling at three islands
+- Snorkel gear
+- A photographer and videographer during snorkeling, so you can enjoy the moment and still take home the photos`,
+      },
+      {
+        heading: "Not included",
+        body: `- Harbour tax (paid in cash at the harbour)
+- Lunch, snacks and drinks
+- Bicycle rental on Gili Trawangan (optional)`,
+      },
+      {
+        heading: "Is the boat safe and comfortable?",
+        body: `We use large, stable fast boats with onboard crew, not small speedboats. My Day Gili has been helping travelers cross to the Gilis since 2017 and holds a 5.0 rating on TripAdvisor. If you get seasick, take medication before breakfast and sit at the back of the boat, where there is less movement.`,
+      },
+      {
+        heading: "Tips for a great day",
+        body: `1. Eat a light breakfast before pickup.
+2. Bring cash for the harbour tax, lunch and a bike.
+3. Use reef-safe sunscreen and wear a rash guard.
+4. Keep your phone in a waterproof pouch.
+5. Not a strong swimmer? Ask for a life jacket. The crew is happy to help.
+
+Our full list is here: [What to Pack for a Gili Day Trip](/blog/what-to-pack-gili-day-trip).`,
+      },
+      {
+        heading: "Who is this trip for?",
+        body: `Couples, friends, solo travelers and families. Kids who are comfortable in the water usually love it. For tips on traveling with children, see our [family guide](/blog/gili-islands-with-kids-family-guide).`,
+      },
+      {
+        heading: "How to book",
+        body: `Booking takes two minutes:
+
+1. Message us on WhatsApp +62 819-9977-9177 with your date, number of guests and hotel name.
+2. We confirm availability, today's price and your pickup time.
+3. Relax. We take care of the rest.
+
+Boats fill up fast in high season, so book a few days ahead.`,
+      },
+    ],
+    faqs: [],
+    closing:
+      "Ready to meet the turtles? Check the [Gili Day Trip](/day-trips#gili) or [chat with our team on WhatsApp](https://wa.me/6281999779177).",
+    related: { label: "See the Gili Day Trip", href: "/day-trips#gili" },
+  },
+
+  // ---------------------------------------------------------- 23
+  {
+    slug: "gili-vs-nusa-penida-day-trip",
+    title: "Gili Islands vs Nusa Penida Day Trip: Which One Should You Book?",
+    category: "Day Trips",
+    metaTitle: "Gili vs Nusa Penida Day Trip from Bali: Which Is Better? (2026)",
+    excerpt:
+      "Turtles and white sand, or dramatic cliffs and manta rays? Compare the Gili and Nusa Penida day trips from Bali to find the right one for you.",
+    keyword: "gili vs nusa penida day trip",
+    heroImage: "/mydaygili/penida-cliffs.jpg",
+    heroAlt: "Kelingking Beach cliffs and turquoise water, Nusa Penida",
+    publishedAt: "2026-12-12",
+    readMin: 6,
+    author: AUTHOR,
+    lead: "You have one free day in Bali and two famous islands calling your name. Both trips are amazing, but they feel completely different. Here is a simple, honest comparison to help you choose.",
+    sections: [
+      {
+        heading: "The quick answer",
+        body: `- Choose the Gili Day Trip if you want a relaxed ocean day: swimming with sea turtles, white-sand beaches and island time with no cars.
+- Choose the Nusa Penida Day Trip if you want jaw-dropping cliff views and Instagram icons like Kelingking Beach, and you don't mind bumpy roads and steep paths.
+- Have two free days? Do both. We can plan them on separate days around your stay.`,
+      },
+      {
+        heading: "Side-by-side comparison",
+        body: "",
+        table: {
+          headers: ["", "Gili Day Trip", "Nusa Penida Day Trip"],
+          rows: [
+            ["Best for", "Snorkeling, beaches, relaxing", "Viewpoints, photos, adventure"],
+            ["The vibe", "Calm, barefoot, tropical", "Wild, rugged, dramatic"],
+            ["Islands", "Gili Trawangan, Gili Air, Gili Meno", "Nusa Penida"],
+            ["Main highlights", "Swimming with sea turtles, underwater statues, free time on Gili T", "Cliff viewpoints, clear-water snorkeling"],
+            ["Time in the water", "Most of the day", "Part of the day"],
+            ["Physical effort", "Easy", "Moderate (stairs and rough roads)"],
+            ["Length", "About 9:00–18:30 incl. hotel transfers", "Full day, depends on stops chosen"],
+            ["Itinerary", "Fixed, all arranged", "Flexible, built around you"],
+          ],
+        },
+      },
+      {
+        heading: "Why travelers love the Gili Day Trip",
+        body: `The Gili Day Trip is all about the sea. You snorkel at three islands, swim with wild sea turtles at spots our crew knows by heart, and see the famous underwater statues at Gili Meno. A photographer and videographer join you in the water, so you come home with great shots without worrying about your phone.
+
+After lunch you get free time on Gili Trawangan, an island with no motor vehicles. Cycle the coast or relax on the beach before the boat back.
+
+[See the full Gili Day Trip itinerary](/day-trips#gili)`,
+      },
+      {
+        heading: "Why travelers love the Nusa Penida Day Trip",
+        body: `Nusa Penida is Bali's wild side. Its coastline has some of the most dramatic cliff views in Indonesia, and the water is crystal clear for snorkeling. It is the trip for people who want big landscapes and unforgettable photos.
+
+The island is hilly and some roads are rough, so expect more time in the car and some walking. Because we build the itinerary around the beaches and viewpoints you choose, you can make the day more active or more relaxed.
+
+Read more: [Nusa Penida Day Trip: What to Expect](/blog/nusa-penida-day-trip-what-to-expect)`,
+      },
+      {
+        heading: "Which is better for families?",
+        body: `For most families, the Gili Day Trip is easier. The day is mostly boat and water time, with no long drives or steep stairs. Nusa Penida suits older kids and teens who enjoy a bit of adventure.`,
+      },
+      {
+        heading: "Which is better for couples?",
+        body: `Both work beautifully. Gili is romantic and laid-back: sunshine, turtles and a coconut on the beach. Nusa Penida is the one for a breathtaking photo together on a cliff edge.`,
+      },
+      {
+        heading: "Which is better if you get seasick?",
+        body: `The Gili crossing from Padang Bai is longer, about 1.5 hours each way on a large, stable boat. If you are very sensitive, take medication before breakfast either way, and message us for advice on the calmest option for your dates.`,
+      },
+      {
+        heading: "Can I do both?",
+        body: `Yes, and many of our guests do. Book them on two different days so each one gets your full energy. Tell us your hotel and travel dates on WhatsApp and we will suggest the best order.
+
+Planning a longer trip? See our [7-Day Bali, Gili & Nusa Penida Itinerary](/blog/7-day-bali-gili-nusa-penida-itinerary).`,
+      },
+      {
+        heading: "Book your island day",
+        body: `Both trips include hotel pickup and drop-off. Send your date, number of guests and hotel to WhatsApp +62 819-9977-9177 and we will confirm availability and today's price.`,
+      },
+    ],
+    faqs: [],
+    closing:
+      "Still can't decide? Tell us what you love (snorkeling, photos, beaches or adventure) and our local team will recommend the right trip. [View our Day Trips](/day-trips).",
+    related: { label: "View our Day Trips", href: "/day-trips" },
+  },
+
+  // ---------------------------------------------------------- 24
+  {
+    slug: "gili-day-trip-rainy-season",
+    title: "Gili Day Trip in Rainy Season: Is It Still Worth It?",
+    category: "Gili Islands",
+    metaTitle: "Gili Islands in Rainy Season (Dec–Mar): Is a Day Trip Worth It?",
+    excerpt:
+      "Visiting Bali between December and March? Here's what the Gili Islands are really like in rainy season, plus tips for the best day trip.",
+    keyword: "gili islands rainy season",
+    heroImage: "/mydaygili/gili-quiet-beach.jpg",
+    heroAlt: "Quiet white-sand beach and clear shallows on a Gili island",
+    publishedAt: "2026-12-12",
+    readMin: 5,
+    author: AUTHOR,
+    lead: "Visiting Bali between November and March and worried the rain will ruin your island day? Good news: rainy season rarely means rain all day. Many travelers say it is one of the best times to see the Gilis. Here is what to expect and how to get the most out of a Gili Day Trip this season.",
+    sections: [
+      {
+        heading: "What \"rainy season\" really means",
+        body: `In Bali and the Gili Islands, the wet season runs roughly from November to March. Rain usually comes as a heavy shower, often in the afternoon or at night, then the sun comes back out. Full days of rain do happen, but they are not the norm.
+
+The air stays warm, around 27–32°C, and the sea is warm enough to snorkel all day without a wetsuit.
+
+For a full breakdown, see our [month-by-month guide to the Gili Islands](/blog/best-time-to-visit-gili-islands).`,
+      },
+      {
+        heading: "5 reasons to go in rainy season",
+        body: `1. Fewer crowds. Outside the Christmas and New Year peak, snorkel spots and beaches are quieter.
+2. Greener islands. Everything is lush and colourful, which makes for beautiful photos.
+3. Warm water. Perfect for long snorkeling sessions with the turtles.
+4. Easier availability. Outside the holiday peak it is easier to get the date you want.
+5. Morning sunshine. Our trip snorkels from 10:30, when the weather is often at its best.`,
+      },
+      {
+        heading: "What about the sea and the boat?",
+        body: `The sea can be choppier on some days in the wet season, especially in January and February. We only travel on large, stable fast boats with an experienced crew, not small speedboats. Safety always comes first: if the harbour authority or captain decides conditions are unsafe, boats do not sail.
+
+If your trip is affected by weather, message us and we will help you move to another day. Ask our team about the current reschedule policy when you book.`,
+      },
+      {
+        heading: "Tips for a rainy-season Gili Day Trip",
+        body: `- Book early in your holiday. Plan the trip for the first half of your stay, so there is time to reschedule if the weather turns.
+- Check the forecast together. Message us the day before. Our local team watches the sea every day.
+- Pack a light rain jacket and a dry bag for your phone and wallet.
+- Take seasickness tablets before breakfast if you are sensitive to motion.
+- Don't skip sunscreen. Cloudy skies still burn, especially on the water.
+- Wear quick-dry clothes and sandals you don't mind getting wet.
+
+See the full list: [What to Pack for a Gili Day Trip](/blog/what-to-pack-gili-day-trip).`,
+      },
+      {
+        heading: "Christmas and New Year: book ahead",
+        body: `Late December to early January is one of the busiest weeks of the year in Bali. Boats and day trips fill up quickly. If you are visiting over the holidays, reserve your seat as early as possible.`,
+      },
+      {
+        heading: "Is it worth it?",
+        body: `Yes, for most travelers. You still get warm turquoise water, sea turtles that live here all year round, the Gili Meno underwater statues and free time on Gili Trawangan, often with fewer people around. A little flexibility is all you need.
+
+[See the full Gili Day Trip itinerary](/day-trips#gili)`,
+      },
+      {
+        heading: "Book with a local team that watches the weather",
+        body: `We have been running trips from Bali to the Gilis since 2017. Tell us your dates and hotel on WhatsApp +62 819-9977-9177, and we will suggest the best day for your trip.`,
+      },
+    ],
+    faqs: [],
+    closing:
+      "Don't let a little rain stop you. Check the [Gili Day Trip](/day-trips#gili) and book your island day.",
+    related: { label: "See the Gili Day Trip", href: "/day-trips#gili" },
+  },
+
+  // ---------------------------------------------------------- 25
+  {
+    slug: "what-to-pack-gili-day-trip",
+    title: "What to Pack for a Gili Day Trip: The Complete Checklist",
+    category: "Travel Tips",
+    metaTitle: "What to Pack for a Gili Day Trip from Bali (Checklist 2026)",
+    excerpt:
+      "Heading to the Gili Islands for the day? Here's exactly what to bring (and what to leave at the hotel) for snorkeling, the fast boat and free time on Gili T.",
+    keyword: "what to pack gili day trip",
+    heroImage: "/mydaygili/snorkel-staghorn.jpg",
+    heroAlt: "Snorkeller in a rash guard gliding over a staghorn coral garden",
+    publishedAt: "2026-12-12",
+    readMin: 5,
+    author: AUTHOR,
+    lead: "A Gili day trip means a fast boat, three snorkel stops, lunch on the beach and free time on Gili Trawangan, all in one day. Packing light and smart makes the whole day easier. Good news first: on our Gili Day Trip, snorkel gear is included, and a photographer and videographer join you during snorkeling. So you can leave a lot at the hotel.",
+    sections: [
+      {
+        heading: "The essentials",
+        body: `- Swimsuit (wear it under your clothes to save time)
+- Towel or quick-dry sarong
+- Reef-safe sunscreen, SPF 50
+- Sunglasses and a hat
+- A refillable water bottle
+- Cash in Indonesian rupiah (see below)
+- Phone in a waterproof pouch
+- Passport copy or photo on your phone`,
+      },
+      {
+        heading: "For snorkeling",
+        body: `- Rash guard or long-sleeve swim top (best sun protection in the water)
+- Your own mask, only if you prefer it or need a prescription lens
+- Anti-fog spray or baby shampoo for your mask
+- Water shoes or reef shoes
+- A small dry bag for the boat`,
+      },
+      {
+        heading: "For the boat",
+        body: `- Seasickness tablets, taken before breakfast
+- A light jacket or long-sleeve shirt (the air-conditioning and sea wind can be cool)
+- Ginger candy or a light snack`,
+      },
+      {
+        heading: "For free time on Gili Trawangan",
+        body: `- A light change of clothes
+- Sandals or flip-flops
+- A plastic bag for wet swimwear`,
+      },
+      {
+        heading: "How much cash to bring",
+        body: `The Gilis run mostly on cash, and ATMs can have queues. Bring enough rupiah for:
+
+- The harbour tax, paid in cash at the harbour
+- Lunch and drinks on Gili Meno or Gili Air
+- An optional bicycle rental on Gili Trawangan
+- Snacks, souvenirs or a fresh coconut
+
+Read more in [Harbour Tax & Hidden Fees When Traveling to the Gili Islands](/blog/harbour-tax-hidden-fees-gili-islands).`,
+      },
+      {
+        heading: "What to leave at the hotel",
+        body: `- Large bags and suitcases
+- Expensive jewellery and watches
+- A laptop or drone
+- Regular sunscreen with oxybenzone, which harms coral
+- A heavy camera, since our photographer captures your snorkel moments`,
+      },
+      {
+        heading: "Traveling with kids?",
+        body: `Add a kids' rash guard, a spare set of clothes, snacks they love and their own sun hat. Ask us in advance for a child-size life jacket. More tips in our [family guide to the Gili Islands](/blog/gili-islands-with-kids-family-guide).`,
+      },
+      {
+        heading: "Rainy season extras (November–March)",
+        body: `Pack a light rain jacket and keep your dry bag handy. Showers are usually short. See [Gili Day Trip in Rainy Season](/blog/gili-day-trip-rainy-season).`,
+      },
+      {
+        heading: "Packed and ready?",
+        body: `The hard part is done. All that's left is to book your seat. Our Gili Day Trip includes hotel pickup and drop-off, the return fast boat, snorkeling at three islands, snorkel gear and a photographer in the water, ready to capture your turtle moment.
+
+Send your date, number of guests and hotel to WhatsApp +62 819-9977-9177.`,
+      },
+    ],
+    faqs: [],
+    closing: "Turtles are waiting. Book the [Gili Day Trip](/day-trips#gili).",
+    related: { label: "See the Gili Day Trip", href: "/day-trips#gili" },
+  },
+
+  // ---------------------------------------------------------- 26
+  {
+    slug: "where-to-swim-with-sea-turtles-bali",
+    title: "Where to Swim with Sea Turtles near Bali: The Best Spots (2026)",
+    category: "Gili Islands",
+    metaTitle: "Where to Swim with Sea Turtles near Bali: Best Spots & Tips (2026)",
+    excerpt:
+      "Want to swim with wild sea turtles? Discover the best turtle spots around the Gili Islands, when to go, and how to see them on a day trip from Bali.",
+    keyword: "swim with sea turtles bali",
+    heroImage: "/mydaygili/snorkel-turtle-guest.jpg",
+    heroAlt: "Guest snorkelling beside a green sea turtle over the reef",
+    publishedAt: "2026-12-12",
+    readMin: 6,
+    author: AUTHOR,
+    lead: "Floating above a wild sea turtle as it glides over the reef is one of those travel moments you never forget. The good news: you don't need to be a diver, and you don't need to fly far from Bali to experience it. Here are the best places to swim with sea turtles near Bali, and how to give yourself the best chance of meeting them.",
+    sections: [
+      {
+        heading: "The short answer: the Gili Islands",
+        body: `If swimming with turtles is on your list, the Gili Islands are the place to go. Green and hawksbill turtles live around all three islands, Gili Trawangan, Gili Meno and Gili Air, all year round. Local turtle hatcheries have helped the population grow, so sightings are a normal part of island life here.
+
+The Gilis are just a fast boat ride from Padang Bai, which makes them easy to visit in a single day from Bali.`,
+      },
+      {
+        heading: "The best turtle spots around the Gilis",
+        body: `Turtle Heaven, Gili Meno. A reef just off Gili Meno, and as the name suggests, one of the most famous turtle spots in Indonesia. Divers often lose count of how many turtles they see here, and snorkelers can watch them from the surface.
+
+Gili Meno's east coast. Calm, clear water with turtles grazing on seagrass close to shore. It sits near the famous underwater statues, so you can see both in one stop. More in our guide to [snorkeling around Gili Meno](/blog/best-snorkeling-spots-gili-meno).
+
+Turtle Point, Gili Trawangan. On the northeast side of Gili T, a popular spot where turtles often feed in shallow water close to the beach.
+
+Gili Air's reefs. Quieter and more relaxed, with healthy coral and regular turtle visitors.`,
+      },
+      {
+        heading: "What about Bali itself?",
+        body: `You can sometimes meet turtles while snorkeling in Bali or Nusa Penida, but it is far less predictable. For travelers whose main dream is to swim with turtles, the Gilis are the more reliable choice.
+
+Comparing the two? Read [Gili Islands vs Nusa Penida Day Trip](/blog/gili-vs-nusa-penida-day-trip).`,
+      },
+      {
+        heading: "How to give yourself the best chance",
+        body: `Turtles are wild animals, and the sea changes every day. These tips make a big difference:
+
+1. Go with a local crew. The people who snorkel these reefs every day know where the turtles like to feed and rest, and at what time.
+2. Visit more than one spot. Covering several reefs in one day greatly increases your chances.
+3. Stay calm and quiet. Turtles stay longer when snorkelers float gently and don't splash.
+4. Look down and around. Turtles often rest on the sand or under coral ledges.
+5. Don't rush. Give yourself time in the water instead of one quick stop.`,
+      },
+      {
+        heading: "Swim with turtles on our Gili Day Trip",
+        body: `Our Gili Day Trip is built around the turtles. We snorkel at all three Gili islands, including the turtle spots our crew knows by heart, so meeting them is the highlight of almost every trip. Most of our guests head home with turtle photos and a big smile.
+
+You don't need to bring a camera. A photographer and videographer join you in the water to capture your turtle moment, while you simply enjoy it.
+
+The trip includes:
+
+- Hotel pickup and drop-off in Bali
+- Return fast boat from Padang Bai
+- Snorkeling at three islands, with snorkel gear
+- A photographer and videographer during snorkeling
+- Free time on Gili Trawangan
+
+[See the full itinerary](/day-trips#gili)`,
+      },
+      {
+        heading: "Be a turtle-friendly snorkeler",
+        body: `All sea turtles are endangered, so please help us protect them:
+
+- Never touch, chase or ride a turtle
+- Keep at least 2 metres away and let them swim past you
+- Don't block their way when they rise to breathe
+- Use reef-safe sunscreen
+- Never stand on coral`,
+      },
+      {
+        heading: "Is it suitable for beginners and kids?",
+        body: `Yes. Many turtle spots around the Gilis are calm and shallow. Life jackets are available, and our crew stays close to help. See our [family guide to the Gili Islands](/blog/gili-islands-with-kids-family-guide).`,
+      },
+      {
+        heading: "Ready to meet the turtles?",
+        body: `Send your date, number of guests and hotel name to WhatsApp +62 819-9977-9177. We'll confirm availability, today's price and your pickup time.`,
+      },
+    ],
+    faqs: [],
+    closing: "Your turtle moment is waiting. Book the [Gili Day Trip](/day-trips#gili).",
+    related: { label: "See the Gili Day Trip", href: "/day-trips#gili" },
+  },
+
+  // ---------------------------------------------------------- 27
+  {
+    slug: "underwater-statues-gili-meno-bali",
+    title: "Where to See Underwater Statues near Bali: Gili Meno's Famous \"Nest\" & More",
+    category: "Gili Islands",
+    metaTitle: "Underwater Statues near Bali: How to See Gili Meno's \"Nest\" (2026)",
+    excerpt:
+      "Snorkel among 48 life-size statues on the seabed at Gili Meno. Where they are, how deep, the best time to visit, and how to see them on a day trip from Bali.",
+    keyword: "underwater statues gili meno",
+    heroImage: "/mydaygili/gili-meno-statues-group.jpg",
+    heroAlt: "Snorkellers floating above the circle of Nest statues off Gili Meno",
+    publishedAt: "2026-12-12",
+    readMin: 6,
+    author: AUTHOR,
+    lead: "Imagine floating above a circle of life-size human figures on the seabed, covered in coral and surrounded by tropical fish. It sounds like a dream, but it is real, and it is just a day trip away from Bali. Here is where to see the most famous underwater statues near Bali, plus a few other spots worth knowing.",
+    sections: [
+      {
+        heading: "The best one: \"Nest\" at Gili Meno",
+        body: `The underwater statues at Gili Meno are one of the most photographed snorkel spots in Indonesia. The artwork is called Nest, created by British sculptor Jason deCaires Taylor in 2017.
+
+- 48 life-size figures stand in a circle on the sandy seabed
+- The figures were cast from real people
+- They sit in shallow water, around 3–6 metres deep
+- They are just off the west coast of Gili Meno, about 100 metres from the beach
+
+The circle is a symbol of the circle of life and how we are all connected. Some figures stand, some curl up, some lie on the sand. Seen from above, the effect is unforgettable.`,
+      },
+      {
+        heading: "More than art: a living reef",
+        body: `Nest was designed as an artificial reef. The statues are made from pH-neutral cement and other reef-friendly materials, so coral and sponges can grow on them. Every year they look a little different, as more coral, fish and sea life make them home.
+
+That means your photos will look different from anyone else's, and you are visiting a project that helps the ocean.`,
+      },
+      {
+        heading: "Is it good for snorkelers?",
+        body: `Yes, and that is what makes Nest special. Because the statues are so shallow, you don't need to dive. On a calm, clear day you can see them easily from the surface with a mask and snorkel. Confident swimmers can duck down for a closer look.`,
+      },
+      {
+        heading: "Best time to visit",
+        body: `- Morning to midday usually brings the calmest water and the best light
+- Dry season (April–October) often has the clearest visibility
+- In rainy season, short showers are common, but the water stays warm. See [Gili Day Trip in Rainy Season](/blog/gili-day-trip-rainy-season)`,
+      },
+      {
+        heading: "Other underwater statues around Bali",
+        body: `Bali has a few underwater art sites too. They are lovely, but most are better suited to divers or are far from Bali's main tourist areas:`,
+        table: {
+          headers: ["Spot", "Where", "What you'll see", "Good to know"],
+          rows: [
+            ["Nest, Gili Meno", "Gili Islands, off Lombok", "48 life-size human figures in a circle", "Shallow and snorkel-friendly; easy on a day trip from Bali"],
+            ["Jemeluk Bay underwater gallery", "Amed, East Bali", "Balinese-style statues and an underwater mailbox", "Long drive from south Bali; best for divers"],
+            ["Underwater temple garden", "Pemuteran, Northwest Bali", "Temple gates, Buddha and Hindu statues among coral", "Around 4 hours from south Bali"],
+            ["Buddha Point", "Nusa Ceningan", "An underwater temple", "Currents can be strong"],
+          ],
+        },
+      },
+      {
+        heading: "See the statues on our Gili Day Trip",
+        body: `If you want to snorkel with statues on a single day out from south Bali, Ubud or Canggu, Gili Meno is the easiest choice.
+
+Our Gili Day Trip includes a snorkel stop at the Gili Meno statues, together with the turtle spots our crew knows by heart and the coral reefs around all three islands.
+
+The best part: a photographer and videographer join you in the water. So you can float above the statues and enjoy the moment, while someone else captures that perfect shot of you with the figures below.
+
+The trip includes:
+
+- Hotel pickup and drop-off in Bali
+- Return fast boat from Padang Bai
+- Snorkeling at three islands, with snorkel gear
+- A photographer and videographer during snorkeling
+- Free time on Gili Trawangan
+
+[See the full itinerary](/day-trips#gili)`,
+      },
+      {
+        heading: "Tips for great statue photos",
+        body: `1. Float calmly at the surface for a clear view of the whole circle.
+2. Clear your mask with anti-fog before getting in.
+3. Wear bright swimwear so you stand out against the blue.
+4. Try a shot of yourself diving down beside a figure. Our photographer will guide you.`,
+      },
+      {
+        heading: "Please protect the reef",
+        body: `- Don't stand on, sit on or hold the statues; coral is growing on them
+- Don't touch the coral or sea life
+- Use reef-safe sunscreen
+
+More Gili Meno spots: [Best Snorkeling Spots Around Gili Meno](/blog/best-snorkeling-spots-gili-meno).`,
+      },
+      {
+        heading: "Ready to see the statues?",
+        body: `Send your date, number of guests and hotel name to WhatsApp +62 819-9977-9177. We'll confirm availability, today's price and your pickup time.`,
+      },
+    ],
+    faqs: [],
+    closing: "Statues, turtles and white sand in one day. Book the [Gili Day Trip](/day-trips#gili).",
+    related: { label: "See the Gili Day Trip", href: "/day-trips#gili" },
   },
 ];
 

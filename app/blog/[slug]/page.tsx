@@ -39,7 +39,29 @@ const CATEGORY_STYLE: Record<string, string> = {
   "Nusa Penida":  "bg-violet-50 text-violet-700 ring-violet-200",
   "Bali Tour":    "bg-amber-50 text-amber-800 ring-amber-200",
   "Travel Tips":  "bg-rose-50 text-rose-700 ring-rose-200",
+  "Day Trips":    "bg-cyan-50 text-cyan-800 ring-cyan-200",
 };
+
+// Inline links inside article text, written the markdown way:
+// [label](/path) stays on the site, [label](https://...) opens a new tab.
+function Inline({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)\s]+\))/);
+  return (
+    <>
+      {parts.map((part, i) => {
+        const m = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+        if (!m) return part;
+        const [, label, href] = m;
+        const cls = "font-semibold text-[#0a4290] underline underline-offset-2 hover:text-[#08265a]";
+        return href.startsWith("/") ? (
+          <Link key={i} href={href} className={cls}>{label}</Link>
+        ) : (
+          <a key={i} href={href} target="_blank" rel="noopener noreferrer" className={cls}>{label}</a>
+        );
+      })}
+    </>
+  );
+}
 
 // Renders one section body. Blocks are blank-line separated; a block whose
 // lines all start with "- " becomes a bullet list, "1. " a numbered list.
@@ -60,7 +82,7 @@ function SectionBody({ text }: { text: string }) {
                   className="flex items-start gap-2.5 text-[15px] leading-relaxed text-[var(--fg-soft)]"
                 >
                   <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0a4290]" />
-                  {l.replace(/^-\s+/, "")}
+                  <span><Inline text={l.replace(/^-\s+/, "")} /></span>
                 </li>
               ))}
             </ul>
@@ -81,7 +103,7 @@ function SectionBody({ text }: { text: string }) {
                   >
                     {n + 1}
                   </span>
-                  {l.replace(/^\d+\.\s+/, "")}
+                  <span><Inline text={l.replace(/^\d+\.\s+/, "")} /></span>
                 </li>
               ))}
             </ol>
@@ -90,7 +112,7 @@ function SectionBody({ text }: { text: string }) {
 
         return (
           <p key={i} className="mt-3 text-[15px] leading-relaxed text-[var(--fg-soft)]">
-            {block}
+            <Inline text={block} />
           </p>
         );
       })}
@@ -161,8 +183,9 @@ export default async function BlogPostPage(props: {
     keywords: post.keyword,
   };
 
-  // Every article ships an FAQ block, so emit FAQPage schema for rich results.
-  const faqJsonLd = {
+  // FAQPage schema for rich results, only when the article has an FAQ block
+  // (the client's Day Trips batch was written without one).
+  const faqJsonLd = post.faqs.length > 0 && {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: post.faqs.map((f) => ({
@@ -178,10 +201,12 @@ export default async function BlogPostPage(props: {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+      {faqJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      ) : null}
 
       {/* Hero */}
       <header className="relative isolate">
@@ -242,23 +267,25 @@ export default async function BlogPostPage(props: {
         </div>
 
         {/* FAQ — authored per article; also emitted above as FAQPage schema */}
-        <section aria-labelledby="faq-title" className="mt-10">
-          <h2 id="faq-title" className="text-xl font-bold tracking-tight text-[#0a4290]">
-            Frequently Asked Questions
-          </h2>
-          <dl className="mt-4 divide-y divide-[#c3d5f2] rounded-2xl bg-[#eef4fc] px-6 ring-1 ring-[#c3d5f2]">
-            {post.faqs.map((f) => (
-              <div key={f.q} className="py-4">
-                <dt className="text-[15px] font-bold text-[#08265a]">{f.q}</dt>
-                <dd className="mt-1.5 text-[15px] leading-relaxed text-[var(--fg-soft)]">{f.a}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+        {post.faqs.length > 0 ? (
+          <section aria-labelledby="faq-title" className="mt-10">
+            <h2 id="faq-title" className="text-xl font-bold tracking-tight text-[#0a4290]">
+              Frequently Asked Questions
+            </h2>
+            <dl className="mt-4 divide-y divide-[#c3d5f2] rounded-2xl bg-[#eef4fc] px-6 ring-1 ring-[#c3d5f2]">
+              {post.faqs.map((f) => (
+                <div key={f.q} className="py-4">
+                  <dt className="text-[15px] font-bold text-[#08265a]">{f.q}</dt>
+                  <dd className="mt-1.5 text-[15px] leading-relaxed text-[var(--fg-soft)]">{f.a}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ) : null}
 
         {/* Closing note that ends every article */}
         <p className="mt-8 border-l-2 border-[#0a4290] pl-4 text-[15px] leading-relaxed text-[var(--fg-soft)]">
-          {post.closing}
+          <Inline text={post.closing} />
         </p>
 
         {/* CTA — WhatsApp + related landing page (client pattern) */}
