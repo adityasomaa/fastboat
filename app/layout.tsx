@@ -28,6 +28,11 @@ export const metadata: Metadata = {
   },
   description:
     "Book fast boat tickets from Bali to Gili Trawangan, Gili Air, Lombok & Nusa Penida. Day trips & Bali tours. 5★ rated on TripAdvisor. Trusted since 2017.",
+  // Search Console ownership. It used to rest on a DNS TXT record alone, and
+  // that record vanished when the domain's email moved to Forward Email, taking
+  // verification with it. A meta tag ships with the site, so DNS edits can't
+  // undo it.
+  verification: { google: "sbqV8u1zN2cC6dxjiUHhyboYYgpncHKD1B1-hxbnKgM" },
 };
 
 const ACCENT: React.CSSProperties = {
