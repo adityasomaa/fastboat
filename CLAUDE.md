@@ -55,11 +55,14 @@ The dropdowns and date picker are custom, not native controls, and render
 through a portal so the modal's scrolling body cannot clip them. The whole
 date field is the trigger, not just the icon — that was an explicit request.
 
-**Blog.** All twenty-one articles were written by the client and arrive as a
+**Blog.** All twenty-seven articles were written by the client and arrive as a
 formatted PDF. `blog/posts.ts` uses one fixed schema (Meta Title / Meta
 Description / Category / Target Keyword / Read time → lead → sections → FAQ →
 closing) that mirrors how they author, because a CMS panel will map onto it
-later. Keep every post on that shape. `publishedAt` is the day an article
+later. Keep every post on that shape. Section text takes `[label](/path)` links,
+the way they write cross-links in their PDFs, and the FAQ block is optional: the
+December Day Trips batch came without one, and the template then drops both the
+block and its FAQPage schema. `publishedAt` is the day an article
 actually went live — they asked for real dates, not a seeded spread — so a
 batch shares one date, and the listing sort has to stay stable for their own
 article order to survive.
