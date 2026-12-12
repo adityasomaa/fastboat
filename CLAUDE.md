@@ -11,9 +11,11 @@ push, then verify on the deployed URL before calling anything done.
   Hostinger and its DNS is still served by Hostinger's nameservers — just two
   records, `A @ -> 216.198.79.1` and `CNAME www -> <project>.vercel-dns-017.com`
   (both values are per-project and shown in Vercel's Domains settings; the
-  76.76.21.21 you find in old tutorials is legacy), plus a TXT on `@` holding
-  `google-site-verification=…`. **Don't delete that TXT** — it is what keeps
-  Search Console verified. There are no MX records.
+  76.76.21.21 you find in old tutorials is legacy). Mail runs through Forward
+  Email (MX `mx1/mx2.forwardemail.net`, TXT `forward-email=…`): every
+  `*@mydaygili.com` address, info@ included, forwards to Aditya's own gmail.
+  The Hostinger login in the Claude Chrome profile is a *different* Hostinger
+  account, so this zone can't be edited from there.
 - Deploys automatically from `main`. Vercel occasionally does not pick up a
   push — if the live page still serves the old build after ~5 minutes, an
   empty commit re-triggers it.
@@ -74,11 +76,18 @@ properties, so check the property name before trusting a `G-…` you find in
 the dashboard — the id on screen when you open Analytics belongs to whichever
 property was last viewed.
 
-**Search Console.** Verified as a *Domain* property (`sc-domain:mydaygili.com`),
-so apex, www, http and https are all covered by the one property — no need for
-a second URL-prefix one. `sitemap.xml` is submitted and reads Success. Right
-after submitting, Search Console shows "Couldn't fetch" for a few minutes
-before its first fetch; that is not a fault to chase.
+**Search Console & Analytics.** Owner is somanathasastra10@gmail.com (`/u/1/`
+in that Chrome). Search Console runs on the URL-prefix property
+`https://mydaygili.com/`, verified by the `verification.google` meta tag in
+the root layout. It used to be a Domain property on a DNS TXT, and that record
+disappeared when the mail moved to Forward Email, so verification now lives in
+code where DNS changes can't reach it — don't remove that metadata. The Domain
+property still exists but sits unverified. GA4 is property 549458055
+(`G-HGR9QW8FT0`). mydaygili@gmail.com has Restricted in Search Console and
+Viewer in GA4, and gets the GA4 Reports snapshot as a PDF on the 1st of each
+month (Admin → Scheduled emails, runs 12 months from Jan 2027, so renew it in
+Dec 2027). The sitemap reads Success. Right after submitting one, Search
+Console shows "Couldn't fetch" for a few minutes; that is not a fault to chase.
 
 **Photography.** The client considers their own photos weak: everything is
 stock from Pexels (free commercially, no attribution line) **except the six
