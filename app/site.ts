@@ -209,7 +209,7 @@ export const TRAVEL_INFO = [
   { icon: "clock",   title: "Check-in",       body: "Arrive at least 60 minutes before departure" },
   { icon: "users",   title: "Infants",        body: "Under 2 years old travel free on a parent's lap" },
   { icon: "ticket",  title: "Luggage",        body: "20kg allowance per passenger; surfboard fee IDR 50,000/piece, payable at check-in" },
-  { icon: "pin",     title: "Harbour Tax",    body: "IDR 10,000–20,000 cash per person, paid at the port" },
+  { icon: "pin",     title: "Harbour Tax",    body: "IDR 20,000–30,000 cash per person, paid at the port" },
   { icon: "anchor",  title: "Multiple Stops", body: "Bali–Lombok routes stop at Gili Trawangan, Gili Air & Bangsal (5–10 min per stop)" },
   { icon: "qr",      title: "E-ticket",       body: "Boarding with instant confirmation after booking" },
   { icon: "shield",  title: "Cancellation",   body: "Possible on most fares (terms vary by operator)" },
@@ -230,7 +230,7 @@ export const FAQ_HOME: Faq[] = [
   },
   {
     q: "Do I need to pay extra fees at the harbour?",
-    a: "Yes — a harbour/retribution tax of IDR 10,000–20,000 per person is paid in cash at the port, separate from the ticket price.",
+    a: "Yes — a harbour/retribution tax of IDR 20,000–30,000 per person is paid in cash at the port, separate from the ticket price.",
   },
   {
     q: "Can infants travel for free?",

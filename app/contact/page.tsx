@@ -10,7 +10,7 @@ import {
   WA_GENERAL,
   waGeneralTo,
 } from "../site";
-import { FaqSection, SectionLabel, WaButton } from "../ui";
+import { FaqSection, WaButton } from "../ui";
 import { CopyEmail } from "./CopyEmail";
 
 export const metadata: Metadata = {
@@ -41,8 +41,7 @@ export default function ContactPage() {
       {/* Hero */}
       <section className="border-b border-[var(--border)] bg-[var(--bg-soft)]">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-          <SectionLabel>We reply fast</SectionLabel>
-          <h1 className="mt-1 text-3xl font-bold tracking-tight sm:text-5xl">
+          <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">
             Contact My Day Gili
           </h1>
           <p className="mt-3 max-w-xl text-[var(--fg-soft)]">
