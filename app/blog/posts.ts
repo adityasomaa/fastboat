@@ -59,6 +59,8 @@ export type BlogPost = {
   related: { label: string; href: string };
 };
 
+import { WA_GENERAL } from "../site";
+
 const AUTHOR = "My Day Gili Team";
 
 // Category → hero image (reuses existing client photos in /public/mydaygili)
@@ -1812,7 +1814,7 @@ Boats fill up fast in high season, so book a few days ahead.`,
     ],
     faqs: [],
     closing:
-      "Ready to meet the turtles? Check the [Gili Day Trip](/day-trips#gili) or [chat with our team on WhatsApp](https://wa.me/6281999779177).",
+      `Ready to meet the turtles? Check the [Gili Day Trip](/day-trips#gili) or [chat with our team on WhatsApp](${WA_GENERAL}).`,
     related: { label: "See the Gili Day Trip", href: "/day-trips#gili" },
   },
 
